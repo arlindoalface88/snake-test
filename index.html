@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Snake Test</title>
+<style>
+body{
+background:black;
+text-align:center;
+color:white;
+}
+
+canvas{
+background:black;
+border:2px solid white;
+}
+
+button{
+width:60px;
+height:60px;
+font-size:25px;
+margin:5px;
+}
+</style>
+</head>
+
+<body>
+
+<h2>Snake Test</h2>
+
+<canvas id="game" width="600" height="600"></canvas>
+
+<br>
+
+<div>
+<button onclick="changeDir('up')">↑</button>
+</div>
+
+<div>
+<button onclick="changeDir('left')">←</button>
+<button onclick="changeDir('down')">↓</button>
+<button onclick="changeDir('right')">→</button>
+</div>
+
+<script>
+
+const canvas = document.getElementById("game");
+const ctx = canvas.getContext("2d");
+
+let snake = [
+{x:300,y:300},
+{x:280,y:300},
+{x:260,y:300}
+];
+
+let dir = "right";
+
+let food = {
+x:Math.floor(Math.random()*30)*20,
+y:Math.floor(Math.random()*30)*20
+};
+
+function changeDir(d){
+dir = d;
+}
+
+function game(){
+
+ctx.clearRect(0,0,600,600);
+
+let head = {x:snake[0].x,y:snake[0].y};
+
+if(dir=="up") head.y-=20;
+if(dir=="down") head.y+=20;
+if(dir=="left") head.x-=20;
+if(dir=="right") head.x+=20;
+
+snake.unshift(head);
+snake.pop();
+
+snake.forEach(s=>{
+ctx.fillStyle="white";
+ctx.fillRect(s.x,s.y,20,20);
+});
+
+ctx.fillStyle="blue";
+ctx.fillRect(food.x,food.y,20,20);
+
+}
+
+setInterval(game,100);
+
+</script>
+
+</body>
+</html>
